@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APIL 3D View Pro — Interior Design Studio</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0a0a0f; --surface: #13131a; --surface2: #1a1a24; --border: #2a2a38;
+      --text: #e8e8f0; --text-dim: #8888a0; --accent: #6c5ce7; --accent2: #a29bfe;
+      --success: #00b894; --warn: #fdcb6e; --danger: #e74c3c;
+      --radius: 12px; --radius-sm: 8px;
+    }
+    body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; overflow-x: hidden; }
+
+    /* ─── Layout ─── */
+    #app { display: flex; min-height: 100vh; }
+    #sidebar { width: 280px; background: var(--surface); border-right: 1px solid var(--border); padding: 20px; overflow-y: auto; flex-shrink: 0; }
+    #main { flex: 1; padding: 24px 32px; overflow-y: auto; max-height: 100vh; }
+
+    /* ─── Sidebar ─── */
+    .logo { font-size: 18px; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+    .logo .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+    .nav-section { margin-bottom: 20px; }
+    .nav-section h4 { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-dim); margin-bottom: 8px; padding-left: 8px; }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-sm); cursor: pointer; transition: all 0.2s; font-size: 14px; color: var(--text-dim); }
+    .nav-item:hover { background: var(--surface2); color: var(--text); }
+    .nav-item.active { background: var(--accent); color: #fff; }
+    .nav-item .icon { font-size: 16px; }
+
+    /* ─── Cards ─── */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+    .card h3 { font-size: 15px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .card h3 .badge { font-size: 10px; background: var(--accent); color: #fff; padding: 2px 8px; border-radius: 20px; }
+
+    /* ─── Forms ─── */
+    .form-row { display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .form-group { flex: 1; min-width: 180px; }
+    .form-group label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); margin-bottom: 6px; font-weight: 600; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 10px 12px; color: var(--text); font-size: 14px; transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
+    .form-group textarea { min-height: 80px; resize: vertical; font-family: inherit; }
+    .form-group .hint { font-size: 11px; color: var(--text-dim); margin-top: 4px; }
+
+    /* ─── Buttons ─── */
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: var(--radius-sm);
+      border: none; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.2s; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #5b4ed5; transform: translateY(-1px); }
+    .btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 6px 14px; font-size: 12px; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ─── Room cards ─── */
+    .room-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; position: relative; }
+    .room-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .room-card-header .room-title { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .room-card-header .room-icon { font-size: 20px; }
+    .room-card .remove-btn { background: none; border: none; color: var(--danger); cursor: pointer; font-size: 18px; padding: 4px; }
+    .room-card.collapsed .room-body { display: none; }
+    .room-card .collapse-arrow { cursor: pointer; font-size: 12px; color: var(--text-dim); }
+
+    /* ─── Catalogue Modal ─── */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); max-width: 900px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 24px; }
+    .modal h2 { font-size: 20px; margin-bottom: 16px; }
+    .modal-close { float: right; cursor: pointer; font-size: 22px; color: var(--text-dim); }
+    .modal-close:hover { color: var(--text); }
+
+    /* ─── Catalogue Grid ─── */
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+    .cat-item { background: var(--surface2); border: 2px solid transparent; border-radius: var(--radius-sm); padding: 14px; cursor: pointer; transition: all 0.2s; text-align: center; }
+    .cat-item:hover { border-color: var(--accent2); transform: translateY(-2px); }
+    .cat-item.selected { border-color: var(--accent); background: rgba(108,92,231,0.15); }
+    .cat-swatch { width: 100%; height: 60px; border-radius: var(--radius-sm); margin-bottom: 8px; }
+    .cat-name { font-size: 12px; font-weight: 600; }
+    .cat-price { font-size: 10px; color: var(--text-dim); margin-top: 2px; }
+    .cat-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .cat-tab { padding: 6px 14px; border-radius: 20px; background: var(--surface2); border: 1px solid var(--border); cursor: pointer; font-size: 12px; transition: all 0.2s; }
+    .cat-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* ─── Upload ─── */
+    .upload-zone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 32px; text-align: center; cursor: pointer; transition: all 0.2s; }
+    .upload-zone:hover { border-color: var(--accent); background: rgba(108,92,231,0.05); }
+    .upload-zone .upload-icon { font-size: 32px; margin-bottom: 8px; }
+    .upload-zone p { color: var(--text-dim); font-size: 13px; }
+    .upload-list { margin-top: 12px; }
+    .upload-item { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--surface2); border-radius: var(--radius-sm); margin-bottom: 6px; font-size: 13px; }
+    .upload-item .remove { margin-left: auto; color: var(--danger); cursor: pointer; }
+
+    /* ─── Toast ─── */
+    #toast { position: fixed; bottom: 24px; right: 24px; z-index: 200; }
+    .toast-msg { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--success); border-radius: var(--radius-sm); padding: 12px 20px; margin-top: 8px; font-size: 14px; animation: slideIn 0.3s ease; }
+    .toast-msg.error { border-left-color: var(--danger); }
+    @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+    /* ─── Project list ─── */
+    .project-item { display: flex; align-items: center; justify-content: space-between; padding: 12px; background: var(--surface2); border-radius: var(--radius-sm); margin-bottom: 8px; cursor: pointer; transition: all 0.2s; }
+    .project-item:hover { border-left: 3px solid var(--accent); padding-left: 9px; }
+    .project-item .info { flex: 1; }
+    .project-item .name { font-size: 14px; font-weight: 600; }
+    .project-item .meta { font-size: 11px; color: var(--text-dim); }
+    .project-item .status { font-size: 11px; padding: 2px 10px; border-radius: 20px; }
+    .status-created { background: rgba(108,92,231,0.2); color: var(--accent2); }
+    .status-generating { background: rgba(253,203,110,0.2); color: var(--warn); }
+    .status-complete { background: rgba(0,184,148,0.2); color: var(--success); }
+
+    /* ─── Section title ─── */
+    .section-title { font-size: 22px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+    .section-title .count { font-size: 13px; font-weight: 400; color: var(--text-dim); }
+
+    /* ─── Furniture builder ─── */
+    .furniture-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
+    .furniture-row select, .furniture-row input { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 6px 10px; color: var(--text); font-size: 13px; }
+    .furniture-row .furn-type { min-width: 120px; }
+    .furniture-row .furn-num { width: 70px; }
+    .furniture-row .remove-furn { color: var(--danger); cursor: pointer; background: none; border: none; font-size: 16px; }
+
+    /* ─── Wall builder ─── */
+    .wall-row { display: flex; gap: 6px; margin-bottom: 6px; align-items: center; }
+    .wall-row input { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; color: var(--text); font-size: 12px; width: 70px; }
+    .wall-row .wall-id { width: 80px; }
+    .wall-row .wall-type { width: 90px; }
+    .wall-row label { font-size: 10px; color: var(--text-dim); width: 20px; text-align: center; }
+
+    /* ─── Preview Panel ─── */
+    #preview-panel { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 16px; }
+    #preview-panel.hidden { display: none; }
+    #preview-panel .preview-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); margin-bottom: 10px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    #preview-panel .preview-title .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+    .preview-room { margin-bottom: 10px; }
+    .preview-room-name { font-size: 12px; font-weight: 600; margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .preview-room-status { font-size: 10px; color: var(--text-dim); }
+    .preview-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+    .preview-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 3px; transition: width 0.5s ease; }
+    .preview-bar-fill.done { background: var(--success); }
+    .preview-pct { font-size: 10px; color: var(--text-dim); text-align: right; margin-top: 2px; }
+    .preview-img { width: 100%; border-radius: var(--radius-sm); margin-top: 8px; display: none; }
+    .preview-img.visible { display: block; }
+    .preview-overall { font-size: 14px; font-weight: 700; text-align: center; padding: 8px; color: var(--accent2); }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 768px) {
+      #app { flex-direction: column; }
+      #sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+      #main { padding: 16px; }
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+<div id="app">
+  <!-- ─── Sidebar ─── -->
+  <div id="sidebar">
+    <div class="logo"><span class="dot"></span> APIL 3D View Pro</div>
+
+    <div class="nav-section">
+      <h4>Studio</h4>
+      <div class="nav-item active" onclick="showView('create', event)">
+        <span class="icon">✨</span> New Project
+      </div>
+      <div class="nav-item" onclick="showView('projects', event)">
+        <span class="icon">📁</span> My Projects
+      </div>
+      <div class="nav-item" onclick="showView('catalogue', event)">
+        <span class="icon">🎨</span> Catalogue
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <h4>Help</h4>
+      <div class="nav-item" onclick="showView('docs', event)">
+        <span class="icon">📖</span> Documentation
+      </div>
+    </div>
+
+    <div style="margin-top: auto; padding-top: 20px; font-size: 11px; color: var(--text-dim);">
+      v1.0.0 · Powered by Qwen-Image-2512
+    </div>
+
+    <!-- Preview Panel -->
+    <div id="preview-panel" class="hidden">
+      <div class="preview-title"><span class="live-dot"></span> Generation Progress</div>
+      <div class="preview-overall" id="preview-overall">0%</div>
+      <div id="preview-rooms"></div>
+      <img id="preview-img" class="preview-img" />
+    </div>
+  </div>
+
+  <!-- ─── Main Content ─── -->
+  <div id="main">
+    <!-- Create Project View -->
+    <div id="view-create">
+      <div class="section-title">Create New Project <span class="count">Design your dream space</span></div>
+
+      <!-- Project Info -->
+      <div class="card">
+        <h3>📋 Project Details</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Project Name</label>
+            <input type="text" id="proj-name" placeholder="e.g. Luxury Penthouse Mumbai" />
+          </div>
+          <div class="form-group" style="min-width: 300px;">
+            <label>Description</label>
+            <input type="text" id="proj-desc" placeholder="Brief description of the project" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Floor Plan Upload -->
+      <div class="card">
+        <h3>📐 Floor Plan Upload <span class="badge">Optional</span></h3>
+        <p style="font-size: 13px; color: var(--text-dim); margin-bottom: 12px;">Upload existing floor plan images or JSON files. You can also build rooms manually below.</p>
+        <div class="upload-zone" onclick="document.getElementById('file-upload').click()">
+          <div class="upload-icon">📤</div>
+          <p>Click to upload floor plan images, CAD files, or JSON configs</p>
+          <p style="font-size: 11px; margin-top: 4px;">Supports: .png, .jpg, .json, .dxf</p>
+        </div>
+        <input type="file" id="file-upload" multiple style="display:none;" onchange="handleUpload(event)" />
+        <div class="upload-list" id="upload-list"></div>
+      </div>
+
+      <!-- Rooms -->
+      <div class="card">
+        <h3>🚪 Rooms <span class="badge" id="room-count">0</span></h3>
+        <div id="rooms-container"></div>
+        <button class="btn btn-secondary btn-sm" onclick="addRoom()" style="margin-top: 8px;">+ Add Room</button>
+      </div>
+
+      <!-- Submit -->
+      <div style="display: flex; gap: 12px; margin-top: 20px; margin-bottom: 40px;">
+        <button class="btn btn-primary" onclick="submitProject()" style="padding: 14px 32px; font-size: 16px;">
+          🚀 Create Project & Generate
+        </button>
+        <button class="btn btn-secondary" onclick="resetForm()">Reset</button>
+      </div>
+    </div>
+
+    <!-- Projects List View -->
+    <div id="view-projects" style="display:none;">
+      <div class="section-title">My Projects <span class="count" id="proj-count"></span></div>
+      <div id="projects-list"></div>
+    </div>
+
+    <!-- Catalogue View -->
+    <div id="view-catalogue" style="display:none;">
+      <div class="section-title">Material & Style Catalogue <span class="count">Browse options</span></div>
+      <div class="card">
+        <div class="cat-tabs" id="cat-tabs"></div>
+        <div class="cat-grid" id="cat-grid"></div>
+      </div>
+    </div>
+
+    <!-- Docs View -->
+    <div id="view-docs" style="display:none;">
+      <div class="section-title">Documentation</div>
+      <div class="card">
+        <h3>📖 How It Works</h3>
+        <div style="font-size: 14px; line-height: 1.8; color: var(--text-dim);">
+          <p><strong style="color: var(--text)">1. Create a Project</strong><br>Add rooms with dimensions, materials, and style preferences.</p>
+          <p style="margin-top: 12px;"><strong style="color: var(--text)">2. Upload Floor Plans</strong><br>Optionally upload existing floor plan images or CAD files for reference.</p>
+          <p style="margin-top: 12px;"><strong style="color: var(--text)">3. Browse Catalogue</strong><br>Select from Italian marble, kitchen styles, lighting, and more. Each selection enhances the AI prompt.</p>
+          <p style="margin-top: 12px;"><strong style="color: var(--text)">4. Generate</strong><br>The system creates photorealistic 360° panoramas for each room using Qwen-Image-2512 with 8K upscaling.</p>
+          <p style="margin-top: 12px;"><strong style="color: var(--text)">5. View Results</strong><br>Explore generated panoramas in the 3D walkthrough viewer.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 360° Panorama Viewer Modal ─── -->
+<div id="pano-modal" class="modal-overlay" style="display:none;">
+  <div class="modal" style="max-width:95vw;max-height:95vh;padding:0;overflow:hidden;position:relative;">
+    <span class="modal-close" onclick="closePanoViewer()" style="z-index:10;">&times;</span>
+    <div style="padding:10px 16px;display:flex;align-items:center;justify-content:space-between;background:var(--surface);">
+      <h2 id="pano-title" style="font-size:16px;">Panorama</h2>
+      <div style="display:flex;gap:8px;">
+        <a id="pano-download" class="btn btn-primary btn-sm" download>⬇ Download</a>
+        <button class="btn btn-secondary btn-sm" onclick="closePanoViewer()">Close</button>
+      </div>
+    </div>
+    <div id="pano-container" style="width:100%;height:75vh;background:#000;position:relative;cursor:grab;"></div>
+    <div id="pano-loading" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#888;font-size:14px;">Loading 360° viewer...</div>
+    <div style="padding:6px 16px;font-size:11px;color:var(--text-dim);background:var(--surface);">🖱️ Drag to look around · Scroll to zoom</div>
+  </div>
+</div>
+
+<!-- ─── Catalogue Picker Modal ─── -->
+<div id="cat-modal" class="modal-overlay" style="display:none;">
+  <div class="modal">
+    <span class="modal-close" onclick="closeCatModal()">&times;</span>
+    <h2 id="cat-modal-title">Select Option</h2>
+    <div class="cat-grid" id="cat-modal-grid"></div>
+  </div>
+</div>
+
+<!-- ─── Toast ─── -->
+<div id="toast"></div>
+
+<script>
+// ─── State ───
+let catalogue = null;
+let rooms = [];
+let uploadedFiles = [];
+let currentCatField = null;
+let currentCatRoom = null;
+
+// ─── Init ───
+async function init() {
+  try {
+    const res = await fetch('/api/catalogue');
+    catalogue = await res.json();
+    console.log('[init] Catalogue loaded:', Object.keys(catalogue));
+    addRoom(); // Start with one room
+    console.log('[init] Room added, rendering...');
+    loadProjects();
+    renderCatalogueView();
+    console.log('[init] Done');
+  } catch (e) {
+    console.error('[init] Error:', e);
+    document.getElementById('rooms-container').innerHTML = '<p style="color:red;">Error loading: ' + e.message + '</p>';
+  }
+}
+
+// ─── Navigation ───
+function showView(view, ev) {
+  document.querySelectorAll('[id^="view-"]').forEach(el => el.style.display = 'none');
+  document.getElementById('view-' + view).style.display = 'block';
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  if (ev && ev.currentTarget) ev.currentTarget.classList.add('active');
+  if (view === 'projects') loadProjects();
+}
+
+// ─── Rooms ───
+function addRoom() {
+  const room = {
+    id: Date.now(),
+    room_type: 'living_dining',
+    name: '',
+    width: 4.0, depth: 4.0, height: 3.0, wall_thickness: 0.15,
+    flooring: null, wall_finish: null, ceiling: null,
+    kitchen_style: null, furniture_style: null, lighting_style: null, view_option: null,
+    custom_prompt: '', custom_negative: '',
+    furniture: [], walls: [], doors: [], windows: [],
+    collapsed: false,
+  };
+  rooms.push(room);
+  renderRooms();
+}
+
+function removeRoom(id) {
+  rooms = rooms.filter(r => r.id !== id);
+  renderRooms();
+}
+
+function toggleCollapse(id) {
+  const room = rooms.find(r => r.id === id);
+  if (room) room.collapsed = !room.collapsed;
+  renderRooms();
+}
+
+function updateRoom(id, field, value) {
+  const room = rooms.find(r => r.id === id);
+  if (room) {
+    room[field] = value;
+    if (field === 'room_type') {
+      const rt = catalogue.room_types.find(r => r.id === value);
+      if (rt) room.name = rt.name;
+    }
+  }
+}
+
+function renderRooms() {
+  try {
+    const container = document.getElementById('rooms-container');
+    document.getElementById('room-count').textContent = rooms.length;
+    container.innerHTML = rooms.map((room, idx) => {
+    const rt = catalogue.room_types.find(r => r.id === room.room_type) || catalogue.room_types[0];
+    return `
+    <div class="room-card ${room.collapsed ? 'collapsed' : ''}">
+      <div class="room-card-header">
+        <div class="room-title">
+          <span class="room-icon">${rt.icon}</span>
+          <span>Room ${idx + 1}: ${room.name || rt.name}</span>
+          <span class="collapse-arrow" onclick="toggleCollapse(${room.id})">${room.collapsed ? '▼' : '▲'}</span>
+        </div>
+        <button class="remove-btn" onclick="removeRoom(${room.id})">✕</button>
+      </div>
+      <div class="room-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Room Type</label>
+            <select onchange="updateRoom(${room.id}, 'room_type', this.value)">
+              ${catalogue.room_types.map(r => `<option value="${r.id}" ${room.room_type === r.id ? 'selected' : ''}>${r.icon} ${r.name}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Custom Name</label>
+            <input type="text" placeholder="e.g. Master Kitchen" value="${room.name}"
+              onchange="updateRoom(${room.id}, 'name', this.value)" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Width (m)</label>
+            <input type="number" step="0.1" value="${room.width}" onchange="updateRoom(${room.id}, 'width', parseFloat(this.value))" />
+          </div>
+          <div class="form-group">
+            <label>Depth (m)</label>
+            <input type="number" step="0.1" value="${room.depth}" onchange="updateRoom(${room.id}, 'depth', parseFloat(this.value))" />
+          </div>
+          <div class="form-group">
+            <label>Height (m)</label>
+            <input type="number" step="0.1" value="${room.height}" onchange="updateRoom(${room.id}, 'height', parseFloat(this.value))" />
+          </div>
+          <div class="form-group">
+            <label>Wall Thickness (m)</label>
+            <input type="number" step="0.05" value="${room.wall_thickness}" onchange="updateRoom(${room.id}, 'wall_thickness', parseFloat(this.value))" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Flooring Material</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="flooring-${room.id}" placeholder="Click to browse catalogue" readonly
+                value="${getSelectionName('flooring', room.flooring)}" onclick="openCatModal(${room.id}, 'flooring', 'flooring')" />
+              ${room.flooring ? `<button class="btn btn-sm btn-secondary" onclick="clearSelection(${room.id}, 'flooring')">Clear</button>` : ''}
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Wall Finish</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="wall_finish-${room.id}" placeholder="Click to browse catalogue" readonly
+                value="${getSelectionName('walls', room.wall_finish)}" onclick="openCatModal(${room.id}, 'wall_finish', 'walls')" />
+              ${room.wall_finish ? `<button class="btn btn-sm btn-secondary" onclick="clearSelection(${room.id}, 'wall_finish')">Clear</button>` : ''}
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Ceiling</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="ceiling-${room.id}" placeholder="Click to browse catalogue" readonly
+                value="${getSelectionName('ceiling', room.ceiling)}" onclick="openCatModal(${room.id}, 'ceiling', 'ceiling')" />
+              ${room.ceiling ? `<button class="btn btn-sm btn-secondary" onclick="clearSelection(${room.id}, 'ceiling')">Clear</button>` : ''}
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Kitchen Style</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="kitchen_style-${room.id}" placeholder="Click to browse" readonly
+                value="${getStyleName('kitchen_styles', room.kitchen_style)}" onclick="openCatModal(${room.id}, 'kitchen_style', 'kitchen_styles')" />
+              ${room.kitchen_style ? `<button class="btn btn-sm btn-secondary" onclick="clearSelection(${room.id}, 'kitchen_style')">Clear</button>` : ''}
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Furniture Style</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="furniture_style-${room.id}" placeholder="Click to browse" readonly
+                value="${getStyleName('furniture_styles', room.furniture_style)}" onclick="openCatModal(${room.id}, 'furniture_style', 'furniture_styles')" />
+              ${room.furniture_style ? `<button class="btn btn-sm btn-secondary" onclick="clearSelection(${room.id}, 'furniture_style')">Clear</button>` : ''}
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Lighting Style</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="lighting_style-${room.id}" placeholder="Click to browse" readonly
+                value="${getStyleName('lighting_styles', room.lighting_style)}" onclick="openCatModal(${room.id}, 'lighting_style', 'lighting_styles')" />
+              ${room.lighting_style ? `<button class="btn btn-sm btn-secondary" onclick="clearSelection(${room.id}, 'lighting_style')">Clear</button>` : ''}
+            </div>
+          </div>
+          <div class="form-group">
+            <label>View / Exterior</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="view_option-${room.id}" placeholder="Click to browse" readonly
+                value="${getStyleName('view_options', room.view_option)}" onclick="openCatModal(${room.id}, 'view_option', 'view_options')" />
+              ${room.view_option ? `<button class="btn btn-sm btn-secondary" onclick="clearSelection(${room.id}, 'view_option')">Clear</button>` : ''}
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 12px;">
+          <label>Custom Prompt Details</label>
+          <textarea placeholder="Add any specific details: 'Italian marble kitchen with gold fixtures, waterfall island, wine fridge...'"
+            onchange="updateRoom(${room.id}, 'custom_prompt', this.value)">${room.custom_prompt}</textarea>
+          <div class="hint">This text is appended to the AI prompt. Be specific about brands, colors, finishes.</div>
+        </div>
+
+        <div class="form-group" style="margin-top: 8px;">
+          <label>Custom Negative Prompt (optional)</label>
+          <textarea placeholder="Things to avoid: 'no curtains, no carpet...'"
+            onchange="updateRoom(${room.id}, 'custom_negative', this.value)">${room.custom_negative}</textarea>
+        </div>
+
+        <!-- Furniture Builder -->
+        <div style="margin-top: 16px;">
+          <label style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); margin-bottom: 8px; display: block; font-weight: 600;">Furniture & Fixtures</label>
+          <div id="furniture-${room.id}">
+            ${renderFurniture(room)}
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="addFurniture(${room.id})">+ Add Furniture</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  } catch (e) {
+    console.error('[renderRooms] Error:', e);
+    document.getElementById('rooms-container').innerHTML = '<p style="color:red;">Render error: ' + e.message + '</p>';
+  }
+}
+
+function renderFurniture(room) {
+  if (!room.furniture || room.furniture.length === 0) return '<p style="font-size:12px;color:var(--text-dim);">No furniture added</p>';
+  const types = ['sofa', 'armchair', 'dining_table', 'coffee_table', 'bed', 'wardrobe', 'nightstand', 'desk', 'chair', 'bookshelf', 'tv_unit', 'kitchen_counter', 'upper_cabinet', 'sink', 'stove', 'fridge', 'dishwasher', 'washing_machine', 'bathtub', 'shower', 'toilet', 'vanity', 'mirror', 'plant', 'rug', 'lamp', 'curtains', 'artwork', 'fireplace', 'wine_rack'];
+  return room.furniture.map((f, i) => `
+    <div class="furniture-row">
+      <select class="furn-type" onchange="updateFurniture(${room.id}, ${i}, 'type', this.value)">
+        ${types.map(t => `<option value="${t}" ${f.type === t ? 'selected' : ''}>${t.replace(/_/g, ' ')}</option>`).join('')}
+      </select>
+      <label style="font-size:10px;color:var(--text-dim);">W</label>
+      <input type="number" class="furn-num" step="0.1" value="${f.w || 0.6}" onchange="updateFurniture(${room.id}, ${i}, 'w', parseFloat(this.value))" />
+      <label style="font-size:10px;color:var(--text-dim);">D</label>
+      <input type="number" class="furn-num" step="0.1" value="${f.d || 0.6}" onchange="updateFurniture(${room.id}, ${i}, 'd', parseFloat(this.value))" />
+      <label style="font-size:10px;color:var(--text-dim);">H</label>
+      <input type="number" class="furn-num" step="0.1" value="${f.h || 0.8}" onchange="updateFurniture(${room.id}, ${i}, 'h', parseFloat(this.value))" />
+      <label style="font-size:10px;color:var(--text-dim);">X</label>
+      <input type="number" class="furn-num" step="0.1" value="${f.x || 0}" onchange="updateFurniture(${room.id}, ${i}, 'x', parseFloat(this.value))" />
+      <label style="font-size:10px;color:var(--text-dim);">Z</label>
+      <input type="number" class="furn-num" step="0.1" value="${f.y || 0}" onchange="updateFurniture(${room.id}, ${i}, 'y', parseFloat(this.value))" />
+      <button class="remove-furn" onclick="removeFurniture(${room.id}, ${i})">✕</button>
+    </div>
+  `).join('');
+}
+
+function addFurniture(roomId) {
+  const room = rooms.find(r => r.id === roomId);
+  if (room) {
+    room.furniture.push({ type: 'sofa', w: 0.9, d: 2.0, h: 0.75, x: 0, y: 0, z: 0, rotation: 0 });
+    renderRooms();
+  }
+}
+
+function updateFurniture(roomId, idx, field, value) {
+  const room = rooms.find(r => r.id === roomId);
+  if (room && room.furniture[idx]) room.furniture[idx][field] = value;
+}
+
+function removeFurniture(roomId, idx) {
+  const room = rooms.find(r => r.id === roomId);
+  if (room) { room.furniture.splice(idx, 1); renderRooms(); }
+}
+
+// ─── Catalogue helpers ───
+function getSelectionName(catKey, id) {
+  if (!id || !catalogue) return '';
+  const cats = { flooring: 'flooring', walls: 'walls', ceiling: 'ceiling' };
+  const items = catalogue.materials[cats[catKey]] || [];
+  const item = items.find(i => i.id === id);
+  return item ? item.name : '';
+}
+
+function getStyleName(styleKey, id) {
+  if (!id || !catalogue) return '';
+  const items = catalogue[styleKey] || [];
+  const item = items.find(i => i.id === id);
+  return item ? item.name : '';
+}
+
+function clearSelection(roomId, field) {
+  const room = rooms.find(r => r.id === roomId);
+  if (room) { room[field] = null; renderRooms(); }
+}
+
+// ─── Catalogue Modal ───
+function openCatModal(roomId, field, catKey) {
+  currentCatField = field;
+  currentCatRoom = roomId;
+  const modal = document.getElementById('cat-modal');
+  const grid = document.getElementById('cat-modal-grid');
+  const title = document.getElementById('cat-modal-title');
+
+  let items = [];
+  let titleStr = '';
+
+  if (catKey === 'flooring' || catKey === 'walls' || catKey === 'ceiling') {
+    items = catalogue.materials[catKey] || [];
+    titleStr = catKey.charAt(0).toUpperCase() + catKey.slice(1) + ' Options';
+  } else {
+    items = catalogue[catKey] || [];
+    titleStr = catKey.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  }
+
+  title.textContent = titleStr;
+  const room = rooms.find(r => r.id === roomId);
+  const currentVal = room ? room[field] : null;
+
+  const styleEmojis = {
+    furniture_styles: '🛋️', lighting_styles: '💡', view_options: '🪟',
+    kitchen_styles: '🍳', room_types: '🚪'
+  };
+  const emoji = styleEmojis[catKey] || '';
+
+  grid.innerHTML = items.map(item => `
+    <div class="cat-item ${currentVal === item.id ? 'selected' : ''}" onclick="selectCatItem('${item.id}', '${item.name}')">
+      <div class="cat-swatch" style="background: ${item.image_color || '#444'}; display:flex; align-items:center; justify-content:center; font-size:24px;">${emoji || item.icon || ''}</div>
+      <div class="cat-name">${item.name}</div>
+      ${item.price_range ? `<div class="cat-price">${item.price_range}</div>` : ''}
+      ${item.prompt_desc ? `<div style="font-size:10px;color:var(--text-dim);margin-top:4px;text-align:left;">${item.prompt_desc.substring(0, 70)}...</div>` : ''}
+    </div>
+  `).join('');
+
+  modal.style.display = 'flex';
+}
+
+function closeCatModal() {
+  document.getElementById('cat-modal').style.display = 'none';
+}
+
+function selectCatItem(id, name) {
+  if (currentCatRoom && currentCatField) {
+    const room = rooms.find(r => r.id === currentCatRoom);
+    if (room) {
+      room[currentCatField] = id;
+      renderRooms();
+    }
+  }
+  closeCatModal();
+}
+
+// ─── Catalogue View ───
+function renderCatalogueView() {
+  if (!catalogue) return;
+  const tabs = document.getElementById('cat-tabs');
+  const grid = document.getElementById('cat-grid');
+
+  const allCats = [
+    { key: 'flooring', label: 'Flooring', items: catalogue.materials.flooring },
+    { key: 'walls', label: 'Wall Finishes', items: catalogue.materials.walls },
+    { key: 'ceiling', label: 'Ceilings', items: catalogue.materials.ceiling },
+    { key: 'kitchen_styles', label: 'Kitchen Styles', items: catalogue.kitchen_styles },
+    { key: 'furniture_styles', label: 'Furniture Styles', items: catalogue.furniture_styles },
+    { key: 'lighting_styles', label: 'Lighting', items: catalogue.lighting_styles },
+    { key: 'view_options', label: 'Views', items: catalogue.view_options },
+    { key: 'room_types', label: 'Room Types', items: catalogue.room_types },
+  ];
+
+  let activeCat = allCats[0].key;
+
+  function renderTab(catKey) {
+    const cat = allCats.find(c => c.key === catKey);
+    grid.innerHTML = (cat.items || []).map(item => `
+      <div class="cat-item">
+        <div class="cat-swatch" style="background: ${item.image_color || '#333'};"></div>
+        <div class="cat-name">${item.name}</div>
+        ${item.price_range ? `<div class="cat-price">${item.price_range}</div>` : ''}
+        ${item.prompt_desc ? `<div style="font-size:10px;color:var(--text-dim);margin-top:4px;text-align:left;">${item.prompt_desc.substring(0, 80)}...</div>` : ''}
+      </div>
+    `).join('');
+  }
+
+  tabs.innerHTML = allCats.map(c => `<div class="cat-tab ${c.key === activeCat ? 'active' : ''}" onclick="switchCatTab('${c.key}')">${c.label}</div>`).join('');
+  renderTab(activeCat);
+
+  window.switchCatTab = function(key) {
+    activeCat = key;
+    document.querySelectorAll('.cat-tab').forEach((t, i) => {
+      t.classList.toggle('active', allCats[i].key === key);
+    });
+    renderTab(key);
+  };
+}
+
+// ─── Upload ───
+function handleUpload(event) {
+  const files = Array.from(event.target.files);
+  files.forEach(f => uploadedFiles.push(f));
+  renderUploadList();
+}
+
+function renderUploadList() {
+  const list = document.getElementById('upload-list');
+  list.innerHTML = uploadedFiles.map((f, i) => `
+    <div class="upload-item">
+      <span>📄</span>
+      <span>${f.name}</span>
+      <span style="color:var(--text-dim);font-size:11px;">${(f.size/1024).toFixed(0)} KB</span>
+      <span class="remove" onclick="removeUpload(${i})">✕</span>
+    </div>
+  `).join('');
+}
+
+function removeUpload(idx) {
+  uploadedFiles.splice(idx, 1);
+  renderUploadList();
+}
+
+// ─── Submit Project ───
+async function submitProject() {
+  const name = document.getElementById('proj-name').value.trim();
+  if (!name) { toast('Please enter a project name', 'error'); return; }
+  if (rooms.length === 0) { toast('Add at least one room', 'error'); return; }
+
+  const desc = document.getElementById('proj-desc').value.trim();
+
+  const payload = {
+    project_name: name,
+    description: desc,
+    rooms: rooms.map(r => ({
+      room_type: r.room_type,
+      name: r.name,
+      width: r.width, depth: r.depth, height: r.height,
+      wall_thickness: r.wall_thickness,
+      flooring: r.flooring, wall_finish: r.wall_finish, ceiling: r.ceiling,
+      kitchen_style: r.kitchen_style, furniture_style: r.furniture_style,
+      lighting_style: r.lighting_style, view_option: r.view_option,
+      custom_prompt: r.custom_prompt, custom_negative: r.custom_negative,
+      furniture: r.furniture, walls: r.walls, doors: r.doors, windows: r.windows,
+    })),
+  };
+
+  try {
+    const res = await fetch('/api/projects', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+
+    if (data.project_id) {
+      toast(`Project "${name}" created with ${data.rooms} rooms!`);
+
+      // Upload files if any
+      if (uploadedFiles.length > 0) {
+        for (const file of uploadedFiles) {
+          const formData = new FormData();
+          formData.append('file', file);
+          await fetch(`/api/projects/${data.project_id}/upload-floorplan`, {
+            method: 'POST',
+            body: formData,
+          });
+        }
+        toast(`${uploadedFiles.length} files uploaded`);
+      }
+
+      // Trigger generation
+      await fetch(`/api/projects/${data.project_id}/generate`, { method: 'POST' });
+      toast('Generation started! Preview on the left.');
+
+      // Show preview panel and start polling
+      startPreviewPolling(data.project_id, rooms);
+    }
+  } catch (e) {
+    toast('Error: ' + e.message, 'error');
+  }
+}
+
+// ─── Preview Panel ───
+let previewInterval = null;
+let previewProjectId = null;
+let previewRoomsList = [];
+
+function startPreviewPolling(projectId, roomsList) {
+  previewProjectId = projectId;
+  previewRoomsList = roomsList.map(r => ({ name: r.name || r.room_type, type: r.room_type, status: 'queued', pct: 0 }));
+
+  const panel = document.getElementById('preview-panel');
+  panel.classList.remove('hidden');
+  renderPreview();
+
+  if (previewInterval) clearInterval(previewInterval);
+  previewInterval = setInterval(pollPreview, 2000);
+}
+
+function renderPreview() {
+  const roomsContainer = document.getElementById('preview-rooms');
+  const overallEl = document.getElementById('preview-overall');
+
+  let totalPct = 0;
+  roomsContainer.innerHTML = previewRoomsList.map((r, i) => {
+    const pct = r.pct || 0;
+    totalPct += pct;
+    const done = pct >= 100;
+    return `
+      <div class="preview-room">
+        <div class="preview-room-name">
+          <span>${r.name}</span>
+          <span class="preview-room-status">${r.status}</span>
+        </div>
+        <div class="preview-bar">
+          <div class="preview-bar-fill ${done ? 'done' : ''}" style="width: ${pct}%;"></div>
+        </div>
+        <div class="preview-pct">${Math.round(pct)}%</div>
+      </div>
+    `;
+  }).join('');
+
+  const overallPct = previewRoomsList.length > 0 ? totalPct / previewRoomsList.length : 0;
+  overallEl.textContent = `${Math.round(overallPct)}%`;
+
+  if (overallPct >= 100) {
+    overallEl.textContent = '✅ Complete!';
+    overallEl.style.color = 'var(--success)';
+    if (previewInterval) { clearInterval(previewInterval); previewInterval = null; }
+  }
+}
+
+async function pollPreview() {
+  if (!previewProjectId) return;
+  try {
+    const res = await fetch(`/api/projects/${previewProjectId}/status`);
+    const data = await res.json();
+
+    // Use real-time percentage from backend
+    const overallPct = data.pct || 0;
+    const stage = data.stage || data.progress_status || '';
+
+    if (data.total_rooms > 0) {
+      const perRoomPct = 100 / data.total_rooms;
+      previewRoomsList.forEach((r, i) => {
+        if (i < data.completed_rooms) {
+          r.pct = 100;
+          r.status = 'done ✅';
+        } else if (i === data.completed_rooms) {
+          // Current room — calculate from overall pct
+          const roomBase = (data.completed_rooms / data.total_rooms) * 100;
+          const roomPortion = overallPct - roomBase;
+          const roomPctRaw = (roomPortion / perRoomPct) * 100;
+          r.pct = Math.max(0, Math.min(99, Math.round(roomPctRaw)));
+          r.status = stage || 'generating...';
+        } else {
+          r.pct = 0;
+          r.status = 'queued';
+        }
+      });
+      renderPreview();
+
+      // Update overall percentage with real-time value
+      const overallEl = document.getElementById('preview-overall');
+      if (overallPct >= 100) {
+        overallEl.textContent = '✅ Complete!';
+        overallEl.style.color = 'var(--success)';
+        if (previewInterval) { clearInterval(previewInterval); previewInterval = null; }
+      } else {
+        overallEl.textContent = `${Math.round(overallPct)}% — ${stage}`;
+        overallEl.style.color = 'var(--accent2)';
+      }
+
+      // Try to load preview image if any room is done
+      if (data.completed_rooms > 0) {
+        const imgEl = document.getElementById('preview-img');
+        imgEl.src = `/api/projects/${previewProjectId}/output/preview.png?t=${Date.now()}`;
+        imgEl.classList.add('visible');
+        imgEl.onerror = () => imgEl.classList.remove('visible');
+      }
+    }
+  } catch (e) {
+    console.error('[preview] poll error:', e);
+  }
+}
+
+function resetForm() {
+  document.getElementById('proj-name').value = '';
+  document.getElementById('proj-desc').value = '';
+  rooms = [];
+  uploadedFiles = [];
+  renderUploadList();
+  addRoom();
+}
+
+// ─── Projects List ───
+async function loadProjects() {
+  try {
+    const res = await fetch('/api/projects');
+    const data = await res.json();
+    const list = document.getElementById('projects-list');
+    document.getElementById('proj-count').textContent = `${data.projects.length} projects`;
+
+    if (data.projects.length === 0) {
+      list.innerHTML = '<div class="card"><p style="color:var(--text-dim);text-align:center;padding:20px;">No projects yet. Create one to get started!</p></div>';
+      return;
+    }
+
+    list.innerHTML = data.projects.map(p => `
+      <div class="project-item" onclick="viewProject('${p.id}')">
+        <div class="info">
+          <div class="name">${p.name}</div>
+          <div class="meta">${p.rooms.length} rooms · Created ${new Date(p.created_at).toLocaleDateString()}</div>
+        </div>
+        <div class="status status-${p.status}">${p.status}</div>
+      </div>
+    `).join('');
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+async function viewProject(id) {
+  const res = await fetch(`/api/projects/${id}`);
+  const project = await res.json();
+  const statusRes = await fetch(`/api/projects/${id}/status`);
+  const status = await statusRes.json();
+
+  const isGenerating = project.status === 'generating';
+  const pct = status.pct || 0;
+  const stage = status.stage || status.progress_status || '';
+
+  const list = document.getElementById('projects-list');
+  list.innerHTML = `
+    <div class="card">
+      <h3>📁 ${project.name}</h3>
+      <p style="color:var(--text-dim);margin-bottom:12px;">${project.description || 'No description'}</p>
+      <div style="display:flex;gap:12px;margin-bottom:8px;">
+        <div class="status status-${project.status}">${project.status}</div>
+        <div style="font-size:13px;color:var(--text-dim);">${status.completed_rooms}/${status.total_rooms} rooms generated</div>
+      </div>
+      ${isGenerating ? `
+        <div style="margin-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-size:12px;color:var(--accent2);font-weight:700;">${pct}%</span>
+            <span style="font-size:11px;color:var(--text-dim);">${stage}</span>
+          </div>
+          <div style="width:100%;height:8px;background:var(--surface);border-radius:4px;overflow:hidden;">
+            <div id="proj-progress-bar" style="width:${pct}%;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:4px;transition:width 2s ease;"></div>
+          </div>
+        </div>
+      ` : ''}
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-primary btn-sm" onclick="checkStatus('${id}')">🔄 Refresh Status</button>
+        <button class="btn btn-secondary btn-sm" onclick="loadProjects()">← Back to List</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteProject('${id}')">Delete</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🚪 Rooms & Panoramas</h3>
+      ${project.rooms.map((r, i) => {
+        const roomStatus = status.rooms_detail && status.rooms_detail[i];
+        const isDone = roomStatus && roomStatus.done;
+        const imgUrl = `/api/projects/${id}/rooms/${r.dir}/panorama.png?t=${Date.now()}`;
+        return `
+          <div style="padding:12px;background:var(--surface2);border-radius:8px;margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong>${r.name}</strong> <span style="color:var(--text-dim);font-size:12px;">(${r.type})</span>
+              <span class="status status-${isDone ? 'complete' : 'generating'}" style="font-size:11px;">${isDone ? '✅ Ready' : '⏳ Pending'}</span>
+            </div>
+            ${isDone ? `
+              <div style="position:relative;border-radius:8px;overflow:hidden;cursor:pointer;" onclick="openPanoramaViewer('${id}','${r.dir}','${r.name}')">
+                <img src="${imgUrl}" style="width:100%;display:block;border-radius:8px;" alt="${r.name} panorama" />
+                <div style="position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,0.7);color:#fff;padding:4px 10px;border-radius:4px;font-size:11px;">🔍 Click to view 360°</div>
+              </div>
+              <div id="prompt-${r.dir}" style="margin-top:8px;"></div>
+            ` : `
+              <div style="padding:30px;text-align:center;color:var(--text-dim);background:var(--surface);border-radius:8px;font-size:13px;">
+                ${project.status === 'generating' ? '🔄 Generating on GPU server...' : '⏳ Not yet generated'}
+              </div>
+            `}
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+
+  // Load prompts for completed rooms
+  project.rooms.forEach((r) => {
+    loadRoomPrompt(id, r.dir);
+  });
+
+  // Auto-poll if project is still generating
+  if (isGenerating) {
+    if (window.viewProjectInterval) clearInterval(window.viewProjectInterval);
+    window.viewProjectInterval = setInterval(async () => {
+      try {
+        const sRes = await fetch(`/api/projects/${id}/status`);
+        const s = await sRes.json();
+        const bar = document.getElementById('proj-progress-bar');
+        if (!bar) {
+          // Element gone — stop polling
+          if (window.viewProjectInterval) { clearInterval(window.viewProjectInterval); window.viewProjectInterval = null; }
+          return;
+        }
+        const sPct = s.pct || 0;
+        const sStage = s.stage || s.progress_status || '';
+        bar.style.width = sPct + '%';
+        // Update percentage text
+        const pctEl = bar.parentElement.previousElementSibling.children[0];
+        const stageEl = bar.parentElement.previousElementSibling.children[1];
+        if (pctEl) pctEl.textContent = Math.round(sPct) + '%';
+        if (stageEl) stageEl.textContent = sStage;
+        if (sPct >= 100 || s.status === 'complete') {
+          if (window.viewProjectInterval) { clearInterval(window.viewProjectInterval); window.viewProjectInterval = null; }
+          viewProject(id); // Reload to show images
+        }
+      } catch (e) { /* ignore */ }
+    }, 3000);
+  } else {
+    if (window.viewProjectInterval) { clearInterval(window.viewProjectInterval); window.viewProjectInterval = null; }
+  }
+}
+
+async function loadRoomPrompt(projectId, roomDir) {
+  try {
+    const res = await fetch(`/api/projects/${projectId}/rooms/${roomDir}/prompt`);
+    if (!res.ok) return;
+    const d = await res.json();
+    const el = document.getElementById('prompt-' + roomDir);
+    if (!el) return;
+    let specs = [];
+    if (d.width && d.depth) specs.push(d.width + 'm × ' + d.depth + 'm × ' + d.height + 'm');
+    if (d.flooring) specs.push('Floor: ' + d.flooring);
+    if (d.wall_finish) specs.push('Walls: ' + d.wall_finish);
+    if (d.furniture_style) specs.push('Furniture: ' + d.furniture_style);
+    if (d.lighting_style) specs.push('Lighting: ' + d.lighting_style);
+    if (d.kitchen_style) specs.push('Kitchen: ' + d.kitchen_style);
+    if (d.view_option) specs.push('View: ' + d.view_option);
+    el.innerHTML =
+      '<div style="font-size:11px;color:var(--text-dim);margin-bottom:6px;">📋 <strong>Generation Prompt</strong></div>' +
+      (specs.length ? '<div style="font-size:11px;color:var(--accent2);margin-bottom:6px;">' + specs.join(' · ') + '</div>' : '') +
+      '<div style="font-size:11px;color:var(--text-dim);line-height:1.5;padding:8px;background:var(--surface);border-radius:6px;border-left:3px solid var(--accent);">' + (d.positive || 'N/A') + '</div>' +
+      (d.negative ? '<details style="margin-top:4px;"><summary style="font-size:10px;color:var(--text-dim);cursor:pointer;">Negative prompt</summary><div style="font-size:10px;color:var(--text-dim);padding:6px;background:var(--surface);border-radius:4px;margin-top:4px;">' + d.negative + '</div></details>' : '');
+  } catch (e) { /* ignore */ }
+}
+
+async function checkStatus(id) {
+  const res = await fetch(`/api/projects/${id}/status`);
+  const status = await res.json();
+  toast(`Status: ${status.status} (${status.completed_rooms}/${status.total_rooms} rooms)`);
+  viewProject(id);
+}
+
+// ─── 360° Panorama Viewer (Three.js) ───
+let panoScene = null, panoCamera = null, panoRenderer = null, panoMesh = null;
+let panoLon = 0, panoLat = 0, panoTargetLon = 0, panoTargetLat = 0;
+let panoIsDragging = false, panoStartX = 0, panoStartY = 0, panoStartLon = 0, panoStartLat = 0;
+let panoFov = 75, panoTargetFov = 75;
+let panoAnimId = null;
+
+function openPanoramaViewer(projectId, roomDir, roomName) {
+  const url = `/api/projects/${projectId}/rooms/${roomDir}/panorama.png?t=${Date.now()}`;
+  document.getElementById('pano-title').textContent = `🌐 ${roomName} — 360° View`;
+  document.getElementById('pano-download').href = url;
+  document.getElementById('pano-download').download = `${roomDir}_panorama_8k.png`;
+  document.getElementById('pano-modal').style.display = 'flex';
+  document.getElementById('pano-loading').style.display = 'block';
+
+  // Cleanup previous viewer
+  if (panoRenderer) {
+    cancelAnimationFrame(panoAnimId);
+    panoRenderer.dispose();
+    panoRenderer = null;
+    const container = document.getElementById('pano-container');
+    while (container.firstChild) container.removeChild(container.firstChild);
+  }
+
+  panoLon = 0; panoLat = 0; panoTargetLon = 0; panoTargetLat = 0;
+  panoFov = 75; panoTargetFov = 75;
+
+  // Load texture
+  const loader = new THREE.TextureLoader();
+  loader.load(url, function(texture) {
+    texture.encoding = THREE.sRGBEncoding;
+    initPanoViewer(texture);
+    document.getElementById('pano-loading').style.display = 'none';
+  }, undefined, function() {
+    document.getElementById('pano-loading').textContent = 'Failed to load panorama image';
+  });
+}
+
+function initPanoViewer(texture) {
+  const container = document.getElementById('pano-container');
+  const w = container.clientWidth;
+  const h = container.clientHeight;
+
+  panoScene = new THREE.Scene();
+  panoCamera = new THREE.PerspectiveCamera(panoFov, w / h, 0.1, 1100);
+  panoCamera.position.set(0, 0, 0.1);
+
+  // Sphere geometry with equirectangular texture on the inside
+  const geometry = new THREE.SphereGeometry(500, 80, 60);
+  geometry.scale(-1, 1, 1); // flip to show inside
+  const material = new THREE.MeshBasicMaterial({ map: texture });
+  panoMesh = new THREE.Mesh(geometry, material);
+  panoScene.add(panoMesh);
+
+  panoRenderer = new THREE.WebGLRenderer({ antialias: true });
+  panoRenderer.setSize(w, h);
+  panoRenderer.setPixelRatio(window.devicePixelRatio);
+  panoRenderer.outputEncoding = THREE.sRGBEncoding;
+  container.appendChild(panoRenderer.domElement);
+
+  // Mouse drag controls
+  container.addEventListener('mousedown', onPanoMouseDown);
+  container.addEventListener('mousemove', onPanoMouseMove);
+  container.addEventListener('mouseup', onPanoMouseUp);
+  container.addEventListener('mouseleave', onPanoMouseUp);
+  container.addEventListener('wheel', onPanoWheel);
+  // Touch controls
+  container.addEventListener('touchstart', onPanoTouchStart, { passive: false });
+  container.addEventListener('touchmove', onPanoTouchMove, { passive: false });
+  container.addEventListener('touchend', onPanoMouseUp);
+
+  animatePano();
+}
+
+function onPanoMouseDown(e) {
+  panoIsDragging = true;
+  panoStartX = e.clientX;
+  panoStartY = e.clientY;
+  panoStartLon = panoTargetLon;
+  panoStartLat = panoTargetLat;
+  document.getElementById('pano-container').style.cursor = 'grabbing';
+}
+
+function onPanoMouseMove(e) {
+  if (!panoIsDragging) return;
+  const container = document.getElementById('pano-container');
+  panoTargetLon = panoStartLon - (e.clientX - panoStartX) * 0.15;
+  panoTargetLat = panoStartLat + (e.clientY - panoStartY) * 0.15;
+  panoTargetLat = Math.max(-85, Math.min(85, panoTargetLat));
+}
+
+function onPanoMouseUp() {
+  panoIsDragging = false;
+  const container = document.getElementById('pano-container');
+  if (container) container.style.cursor = 'grab';
+}
+
+function onPanoWheel(e) {
+  e.preventDefault();
+  panoTargetFov += e.deltaY * 0.05;
+  panoTargetFov = Math.max(30, Math.min(100, panoTargetFov));
+}
+
+function onPanoTouchStart(e) {
+  e.preventDefault();
+  if (e.touches.length === 1) {
+    panoIsDragging = true;
+    panoStartX = e.touches[0].clientX;
+    panoStartY = e.touches[0].clientY;
+    panoStartLon = panoTargetLon;
+    panoStartLat = panoTargetLat;
+  }
+}
+
+function onPanoTouchMove(e) {
+  e.preventDefault();
+  if (!panoIsDragging || e.touches.length !== 1) return;
+  panoTargetLon = panoStartLon - (e.touches[0].clientX - panoStartX) * 0.15;
+  panoTargetLat = panoStartLat + (e.touches[0].clientY - panoStartY) * 0.15;
+  panoTargetLat = Math.max(-85, Math.min(85, panoTargetLat));
+}
+
+function animatePano() {
+  panoAnimId = requestAnimationFrame(animatePano);
+
+  // Smooth interpolation
+  panoLon += (panoTargetLon - panoLon) * 0.1;
+  panoLat += (panoTargetLat - panoLat) * 0.1;
+  panoFov += (panoTargetFov - panoFov) * 0.1;
+
+  const phi = THREE.MathUtils.degToRad(90 - panoLat);
+  const theta = THREE.MathUtils.degToRad(panoLon);
+
+  const target = new THREE.Vector3(
+    500 * Math.sin(phi) * Math.cos(theta),
+    500 * Math.cos(phi),
+    500 * Math.sin(phi) * Math.sin(theta)
+  );
+  panoCamera.lookAt(target);
+  panoCamera.fov = panoFov;
+  panoCamera.updateProjectionMatrix();
+
+  if (panoRenderer) panoRenderer.render(panoScene, panoCamera);
+}
+
+function closePanoViewer() {
+  document.getElementById('pano-modal').style.display = 'none';
+  if (panoAnimId) {
+    cancelAnimationFrame(panoAnimId);
+    panoAnimId = null;
+  }
+  if (panoRenderer) {
+    panoRenderer.dispose();
+    panoRenderer = null;
+  }
+  const container = document.getElementById('pano-container');
+  if (container) while (container.firstChild) container.removeChild(container.firstChild);
+  panoScene = null; panoCamera = null; panoMesh = null;
+}
+
+async function deleteProject(id) {
+  if (!confirm('Delete this project?')) return;
+  await fetch(`/api/projects/${id}`, { method: 'DELETE' });
+  toast('Project deleted');
+  loadProjects();
+}
+
+// ─── Toast ───
+function toast(msg, type = 'success') {
+  const container = document.getElementById('toast');
+  const div = document.createElement('div');
+  div.className = 'toast-msg' + (type === 'error' ? ' error' : '');
+  div.textContent = msg;
+  container.appendChild(div);
+  setTimeout(() => div.remove(), 4000);
+}
+
+// ─── Start ───
+init();
+</script>
+
+</body>
+</html>

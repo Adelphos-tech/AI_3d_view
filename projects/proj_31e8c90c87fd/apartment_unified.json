@@ -1,0 +1,79 @@
+{
+  "id": "proj_31e8c90c87fd",
+  "anchor_room": "00_kitchen",
+  "offsets": {
+    "00_kitchen": [
+      0,
+      0
+    ]
+  },
+  "rooms": {
+    "00_kitchen": {
+      "room_type": "kitchen",
+      "dimensions": {
+        "width": 3.0,
+        "depth": 2.5,
+        "height": 3.0
+      },
+      "walls": [
+        {
+          "id": "n",
+          "p1": [
+            -1.5,
+            1.25
+          ],
+          "p2": [
+            1.5,
+            1.25
+          ],
+          "thickness": 0.15
+        },
+        {
+          "id": "e",
+          "p1": [
+            1.5,
+            1.25
+          ],
+          "p2": [
+            1.5,
+            -1.25
+          ],
+          "thickness": 0.15
+        },
+        {
+          "id": "s",
+          "p1": [
+            1.5,
+            -1.25
+          ],
+          "p2": [
+            -1.5,
+            -1.25
+          ],
+          "thickness": 0.15
+        },
+        {
+          "id": "w",
+          "p1": [
+            -1.5,
+            -1.25
+          ],
+          "p2": [
+            -1.5,
+            1.25
+          ],
+          "thickness": 0.15
+        }
+      ],
+      "doors": [],
+      "windows": [],
+      "furniture": [],
+      "camera": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.6
+      },
+      "id": "00_kitchen"
+    }
+  }
+}

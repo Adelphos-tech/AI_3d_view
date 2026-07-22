@@ -1,0 +1,2 @@
+PROMPT: a photorealistic interior panorama of a Kitchen measuring 3.0m wide by 2.5m deep, 3.0m ceiling, ultra detailed, 8K quality, professional architectural photography
+NEGATIVE: blurry, low quality, distorted, cartoon, anime, sketch, watermark, text, signature, deformed, disfigured, seam, mirror artifacts

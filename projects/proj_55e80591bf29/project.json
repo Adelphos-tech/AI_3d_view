@@ -1,0 +1,17 @@
+{
+  "id": "proj_55e80591bf29",
+  "name": "kitche test 1",
+  "description": "",
+  "created_at": "2026-07-21T15:37:03.105761",
+  "status": "complete",
+  "rooms": [
+    {
+      "index": 0,
+      "type": "kitchen",
+      "name": "Kitchen",
+      "dir": "00_kitchen"
+    }
+  ],
+  "generation_started": "2026-07-21T15:37:03.120591",
+  "generation_completed": "2026-07-21T15:40:42.860719"
+}

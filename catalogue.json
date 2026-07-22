@@ -1,0 +1,89 @@
+{
+  "materials": {
+    "flooring": [
+      {"id": "italian_marble_white", "name": "Italian White Carrara Marble", "category": "marble", "prompt_desc": "polished white Carrara marble floor with subtle grey veining", "price_range": "$$$$", "image_color": "#f0f0f0"},
+      {"id": "italian_marble_calacatta", "name": "Calacatta Gold Marble", "category": "marble", "prompt_desc": "luxurious Calacatta gold marble floor with bold gold veining on white background", "price_range": "$$$$$", "image_color": "#f5f0e8"},
+      {"id": "italian_marble_nero", "name": "Nero Marquina Marble", "category": "marble", "prompt_desc": "deep black Nero Marquina marble floor with striking white veining", "price_range": "$$$$", "image_color": "#1a1a1a"},
+      {"id": "travertine_beige", "name": "Travertine Beige Stone", "category": "stone", "prompt_desc": "warm beige travertine stone floor with natural texture", "price_range": "$$$", "image_color": "#d4c5a9"},
+      {"id": "oak_hardwood", "name": "European Oak Hardwood", "category": "wood", "prompt_desc": "wide-plank European oak hardwood floor with natural grain", "price_range": "$$$", "image_color": "#c9a876"},
+      {"id": "walnut_herringbone", "name": "Walnut Herringbone Parquet", "category": "wood", "prompt_desc": "elegant walnut herringbone parquet floor pattern", "price_range": "$$$$", "image_color": "#6b4226"},
+      {"id": "polished_concrete", "name": "Polished Concrete", "category": "concrete", "prompt_desc": "smooth polished concrete floor with subtle grey tones", "price_range": "$$", "image_color": "#a0a0a0"},
+      {"id": "terrazzo_modern", "name": "Modern Terrazzo", "category": "terrazzo", "prompt_desc": "modern terrazzo floor with white base and colorful chip aggregates", "price_range": "$$$", "image_color": "#e8e8e0"},
+      {"id": "porcelain_tile_grey", "name": "Grey Porcelain Large Format Tile", "category": "tile", "prompt_desc": "large format grey porcelain tile floor with matte finish", "price_range": "$$", "image_color": "#808080"},
+      {"id": "spanish_tile_patterned", "name": "Spanish Patterned Tile", "category": "tile", "prompt_desc": "hand-painted Spanish encaustic patterned floor tiles in blue and white", "price_range": "$$$", "image_color": "#4a6fa5"}
+    ],
+    "walls": [
+      {"id": "paint_white", "name": "Pure White Paint", "category": "paint", "prompt_desc": "smooth white painted walls", "price_range": "$", "image_color": "#ffffff"},
+      {"id": "paint_warm_grey", "name": "Warm Grey Paint", "category": "paint", "prompt_desc": "warm greige painted walls", "price_range": "$", "image_color": "#d5d0c8"},
+      {"id": "paint_navy", "name": "Navy Blue Accent Wall", "category": "paint", "prompt_desc": "deep navy blue accent wall", "price_range": "$", "image_color": "#1a2744"},
+      {"id": "wallpaper_botanical", "name": "Botanical Wallpaper", "category": "wallpaper", "prompt_desc": "elegant botanical print wallpaper with green leaves on cream background", "price_range": "$$$", "image_color": "#c8d8b0"},
+      {"id": "wallpaper_geometric", "name": "Geometric Wallpaper", "category": "wallpaper", "prompt_desc": "modern geometric pattern wallpaper in gold and grey", "price_range": "$$$", "image_color": "#c4b890"},
+      {"id": "veneer_walnut", "name": "Walnut Wood Veneer Paneling", "category": "wood", "prompt_desc": "rich walnut wood veneer wall paneling", "price_range": "$$$$", "image_color": "#5c3a20"},
+      {"id": "stone_feature", "name": "Natural Stone Feature Wall", "category": "stone", "prompt_desc": "stacked natural stone feature wall with warm earth tones", "price_range": "$$$$", "image_color": "#a08060"},
+      {"id": "microcement", "name": "Microcement Finish", "category": "concrete", "prompt_desc": "seamless microcement wall finish in warm grey", "price_range": "$$$", "image_color": "#b0a8a0"},
+      {"id": "tile_subway_white", "name": "White Subway Tile", "category": "tile", "prompt_desc": "classic white subway tile walls with grey grout", "price_range": "$$", "image_color": "#f0f0f0"},
+      {"id": "tile_mosaic_green", "name": "Green Glass Mosaic Tile", "category": "tile", "prompt_desc": "iridescent green glass mosaic tile wall", "price_range": "$$$", "image_color": "#3a8a6a"}
+    ],
+    "ceiling": [
+      {"id": "ceiling_white_flat", "name": "Flat White Ceiling", "category": "standard", "prompt_desc": "smooth flat white ceiling", "price_range": "$", "image_color": "#ffffff"},
+      {"id": "ceiling_coffered", "name": "Coffered Wood Ceiling", "category": "architectural", "prompt_desc": "elegant coffered wood ceiling with recessed panels", "price_range": "$$$$", "image_color": "#a08060"},
+      {"id": "ceiling_tray", "name": "Tray Ceiling with Cove Lighting", "category": "architectural", "prompt_desc": "tray ceiling with warm cove lighting", "price_range": "$$$", "image_color": "#e8d8c0"},
+      {"id": "ceiling_exposed", "name": "Exposed Concrete Ceiling", "category": "industrial", "prompt_desc": "exposed concrete ceiling with industrial pendant lights", "price_range": "$$", "image_color": "#909090"},
+      {"id": "ceiling_beam", "name": "Exposed Wood Beams", "category": "rustic", "prompt_desc": "exposed wooden ceiling beams with white infill", "price_range": "$$$", "image_color": "#c9a876"}
+    ]
+  },
+  "kitchen_styles": [
+    {"id": "italian_modern", "name": "Italian Modern Kitchen", "prompt_desc": "Italian modern kitchen with handleless glossy lacquer cabinets, integrated appliances, quartz waterfall countertop, and under-cabinet LED lighting", "image_color": "#f0f0f0"},
+    {"id": "italian_classic", "name": "Italian Classic Kitchen", "prompt_desc": "Italian classic kitchen with ornate wood cabinets, marble countertops, decorative range hood, and brass hardware", "image_color": "#d4c5a9"},
+    {"id": "scandinavian", "name": "Scandinavian Kitchen", "prompt_desc": "Scandinavian kitchen with light oak flat-panel cabinets, white quartz counters, minimalist hardware, and warm pendant lights", "image_color": "#e8e0d0"},
+    {"id": "industrial", "name": "Industrial Loft Kitchen", "prompt_desc": "industrial loft kitchen with black steel frame cabinets, concrete countertops, open shelving, and edison bulb lighting", "image_color": "#606060"},
+    {"id": "modern_farmhouse", "name": "Modern Farmhouse Kitchen", "prompt_desc": "modern farmhouse kitchen with shaker cabinets, butcher block counters, farmhouse sink, and brass fixtures", "image_color": "#d8c8b0"},
+    {"id": "mediterranean", "name": "Mediterranean Kitchen", "prompt_desc": "Mediterranean kitchen with arched cabinet details, terracotta tile floor, hand-painted tile backsplash, and wrought iron hardware", "image_color": "#c9a070"},
+    {"id": "minimalist_japandi", "name": "Japandi Minimalist Kitchen", "prompt_desc": "Japandi minimalist kitchen with natural wood flat cabinets, stone counters, integrated handles, and warm indirect lighting", "image_color": "#c8c0b0"},
+    {"id": "luxury_high_gloss", "name": "Luxury High-Gloss Kitchen", "prompt_desc": "luxury high-gloss kitchen with lacquered cabinets in deep navy, Calacatta marble island, gold accents, and integrated lighting", "image_color": "#1a2744"}
+  ],
+  "room_types": [
+    {"id": "living_dining", "name": "Living & Dining Room", "icon": "🛋️"},
+    {"id": "kitchen", "name": "Kitchen", "icon": "🍳"},
+    {"id": "bedroom", "name": "Bedroom", "icon": "🛏️"},
+    {"id": "bathroom", "name": "Bathroom", "icon": "🚿"},
+    {"id": "balcony", "name": "Balcony / Terrace", "icon": "🌿"},
+    {"id": "study", "name": "Study / Office", "icon": "📚"},
+    {"id": "hallway", "name": "Hallway / Foyer", "icon": "🚪"},
+    {"id": "laundry", "name": "Laundry / Utility", "icon": "🧺"},
+    {"id": "wc", "name": "Powder Room / WC", "icon": "🚽"},
+    {"id": "maid", "name": "Maid's Room", "icon": "🧹"},
+    {"id": "walk_in_closet", "name": "Walk-in Closet", "icon": "👔"},
+    {"id": "home_theater", "name": "Home Theater", "icon": "🎬"},
+    {"id": "gym", "name": "Home Gym", "icon": "💪"},
+    {"id": "wine_cellar", "name": "Wine Cellar", "icon": "🍷"},
+    {"id": "pooja_room", "name": "Pooja / Prayer Room", "icon": "🪔"}
+  ],
+  "furniture_styles": [
+    {"id": "modern_minimalist", "name": "Modern Minimalist", "prompt_desc": "modern minimalist furniture with clean lines and neutral tones", "image_color": "#e8e8e8"},
+    {"id": "scandinavian", "name": "Scandinavian", "prompt_desc": "Scandinavian furniture with light wood and soft textiles", "image_color": "#d8c8a0"},
+    {"id": "mid_century", "name": "Mid-Century Modern", "prompt_desc": "mid-century modern furniture with tapered legs and organic shapes", "image_color": "#c97a3a"},
+    {"id": "industrial", "name": "Industrial", "prompt_desc": "industrial furniture with metal frames and reclaimed wood", "image_color": "#5a5a5a"},
+    {"id": "luxury_classic", "name": "Luxury Classic", "prompt_desc": "luxury classic furniture with rich fabrics and ornate details", "image_color": "#8b6914"},
+    {"id": "contemporary", "name": "Contemporary", "prompt_desc": "contemporary furniture with bold shapes and mixed materials", "image_color": "#4a90d9"},
+    {"id": "bohemian", "name": "Bohemian", "prompt_desc": "bohemian furniture with eclectic patterns and natural textures", "image_color": "#c97a5a"},
+    {"id": "japandi", "name": "Japandi", "prompt_desc": "Japandi furniture blending Japanese simplicity with Scandinavian warmth", "image_color": "#c8c0b0"}
+  ],
+  "lighting_styles": [
+    {"id": "warm_ambient", "name": "Warm Ambient", "prompt_desc": "warm ambient lighting with soft golden glow", "image_color": "#ffa500"},
+    {"id": "natural_daylight", "name": "Natural Daylight", "prompt_desc": "bright natural daylight streaming through large windows", "image_color": "#87ceeb"},
+    {"id": "dramatic_spot", "name": "Dramatic Spot Lighting", "prompt_desc": "dramatic spot lighting with strong directional light and deep shadows", "image_color": "#2a2a2a"},
+    {"id": "cove_led", "name": "Cove LED Strip", "prompt_desc": "cove LED strip lighting with indirect warm glow along ceiling edges", "image_color": "#ffd700"},
+    {"id": "pendant_cluster", "name": "Pendant Cluster", "prompt_desc": "cluster of designer pendant lights as focal point", "image_color": "#dda0dd"},
+    {"id": "golden_hour", "name": "Golden Hour Sun", "prompt_desc": "warm golden hour sunlight casting long shadows through windows", "image_color": "#ff8c00"}
+  ],
+  "view_options": [
+    {"id": "city_skyline", "name": "City Skyline View", "prompt_desc": "panoramic city skyline view through floor-to-ceiling windows", "image_color": "#4a6fa5"},
+    {"id": "ocean_view", "name": "Ocean / Sea View", "prompt_desc": "stunning ocean view visible through large windows", "image_color": "#1e90ff"},
+    {"id": "mountain_view", "name": "Mountain View", "prompt_desc": "majestic mountain range visible through windows", "image_color": "#8b7355"},
+    {"id": "garden_view", "name": "Garden / Greenery", "prompt_desc": "lush garden and tropical greenery visible outside", "image_color": "#3a8a3a"},
+    {"id": "urban_street", "name": "Urban Street View", "prompt_desc": "bustling urban street scene visible through windows", "image_color": "#696969"},
+    {"id": "desert_view", "name": "Desert Vista", "prompt_desc": "vast desert landscape visible through windows", "image_color": "#e8c878"},
+    {"id": "no_view", "name": "Interior Only", "prompt_desc": "interior space without specific exterior view", "image_color": "#2a2a2a"}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "room_type": "kitchen",
+  "name": "Kitchen",
+  "width": 4.0,
+  "depth": 4.0,
+  "height": 3.0,
+  "wall_thickness": 0.15,
+  "flooring": "oak_hardwood",
+  "wall_finish": "paint_navy",
+  "ceiling": "ceiling_exposed",
+  "kitchen_style": "luxury_high_gloss",
+  "furniture_style": "industrial",
+  "lighting_style": "pendant_cluster",
+  "view_option": "garden_view",
+  "custom_prompt": "",
+  "custom_negative": "",
+  "furniture": [],
+  "walls": [],
+  "doors": [],
+  "windows": [],
+  "room_dir": "00_kitchen"
+}

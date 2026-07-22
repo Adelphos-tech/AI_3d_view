@@ -1,0 +1,22 @@
+{
+  "room_type": "kitchen",
+  "name": "Kitchen",
+  "width": 4.0,
+  "depth": 4.0,
+  "height": 3.0,
+  "wall_thickness": 0.15,
+  "flooring": "italian_marble_nero",
+  "wall_finish": "wallpaper_botanical",
+  "ceiling": "ceiling_tray",
+  "kitchen_style": "italian_modern",
+  "furniture_style": "industrial",
+  "lighting_style": "dramatic_spot",
+  "view_option": "garden_view",
+  "custom_prompt": "",
+  "custom_negative": "",
+  "furniture": [],
+  "walls": [],
+  "doors": [],
+  "windows": [],
+  "room_dir": "00_kitchen"
+}

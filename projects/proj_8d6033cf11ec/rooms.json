@@ -1,0 +1,10 @@
+[
+  {
+    "room_index": 0,
+    "room_type": "kitchen",
+    "name": "Kitchen",
+    "dir": "00_kitchen",
+    "prompt": "a photorealistic interior panorama of a Kitchen measuring 4.0m wide by 4.0m deep, 3.0m ceiling, polished white Carrara marble floor with subtle grey veining, rich walnut wood veneer wall paneling, exposed concrete ceiling with industrial pendant lights, Italian classic kitchen with ornate wood cabinets, marble countertops, decorative range hood, and brass hardware, industrial furniture with metal frames and reclaimed wood, warm golden hour sunlight casting long shadows through windows, majestic mountain range visible through windows, ultra detailed, 8K quality, professional architectural photography",
+    "negative": "blurry, low quality, distorted, cartoon, anime, sketch, watermark, text, signature, deformed, disfigured, seam, mirror artifacts"
+  }
+]

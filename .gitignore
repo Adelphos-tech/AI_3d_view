@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# Projects (generated outputs - large files)
+projects/*/00_*/panorama_8k.png
+projects/*/00_*/panorama_8k_depth.png
+projects/*/output/*/panorama_8k.png
+projects/*/progress.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# SSH credentials
+.ssh_pass.txt
+*.pem
+*.key

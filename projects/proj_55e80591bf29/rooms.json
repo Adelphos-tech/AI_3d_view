@@ -1,0 +1,10 @@
+[
+  {
+    "room_index": 0,
+    "room_type": "kitchen",
+    "name": "Kitchen",
+    "dir": "00_kitchen",
+    "prompt": "a photorealistic interior panorama of a Kitchen measuring 4.0m wide by 4.0m deep, 3.0m ceiling, deep black Nero Marquina marble floor with striking white veining, elegant botanical print wallpaper with green leaves on cream background, smooth flat white ceiling, industrial loft kitchen with black steel frame cabinets, concrete countertops, open shelving, and edison bulb lighting, modern minimalist furniture with clean lines and neutral tones, warm ambient lighting with soft golden glow, stunning ocean view visible through large windows, ultra detailed, 8K quality, professional architectural photography",
+    "negative": "blurry, low quality, distorted, cartoon, anime, sketch, watermark, text, signature, deformed, disfigured, seam, mirror artifacts"
+  }
+]

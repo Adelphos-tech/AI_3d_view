@@ -1,0 +1,180 @@
+{
+  "id": "proj_8706f258c293",
+  "anchor_room": "00_kitchen",
+  "offsets": {
+    "00_kitchen": [
+      0,
+      0
+    ]
+  },
+  "rooms": {
+    "00_kitchen": {
+      "room_type": "kitchen",
+      "dimensions": {
+        "width": 4.0,
+        "depth": 4.0,
+        "height": 3.0
+      },
+      "walls": [
+        {
+          "id": "n",
+          "p1": [
+            -2.0,
+            2.0
+          ],
+          "p2": [
+            2.0,
+            2.0
+          ],
+          "thickness": 0.15
+        },
+        {
+          "id": "e",
+          "p1": [
+            2.0,
+            2.0
+          ],
+          "p2": [
+            2.0,
+            -2.0
+          ],
+          "thickness": 0.15
+        },
+        {
+          "id": "s",
+          "p1": [
+            2.0,
+            -2.0
+          ],
+          "p2": [
+            -2.0,
+            -2.0
+          ],
+          "thickness": 0.15
+        },
+        {
+          "id": "w",
+          "p1": [
+            -2.0,
+            -2.0
+          ],
+          "p2": [
+            -2.0,
+            2.0
+          ],
+          "thickness": 0.15
+        }
+      ],
+      "doors": [
+        {
+          "wall_id": "s",
+          "width": 0.9,
+          "height": 2.1,
+          "type": "door"
+        }
+      ],
+      "windows": [
+        {
+          "wall_id": "e",
+          "width": 1.5,
+          "height": 1.2
+        }
+      ],
+      "furniture": [
+        {
+          "type": "countertop",
+          "x": 0,
+          "y": 1.8,
+          "z": 0.9,
+          "w": 3.0,
+          "d": 0.6,
+          "h": 0.9,
+          "rotation": 0
+        },
+        {
+          "type": "cooktop",
+          "x": -0.8,
+          "y": 1.8,
+          "z": 0.9,
+          "w": 0.6,
+          "d": 0.6,
+          "h": 0.9,
+          "rotation": 0
+        },
+        {
+          "type": "sink",
+          "x": 0.5,
+          "y": 1.8,
+          "z": 0.9,
+          "w": 0.6,
+          "d": 0.6,
+          "h": 0.9,
+          "rotation": 0
+        },
+        {
+          "type": "fridge",
+          "x": 1.8,
+          "y": 1.8,
+          "z": 0,
+          "w": 0.7,
+          "d": 0.7,
+          "h": 1.9,
+          "rotation": 0
+        },
+        {
+          "type": "cabinet",
+          "x": -1.8,
+          "y": 1.8,
+          "z": 1.2,
+          "w": 3.0,
+          "d": 0.4,
+          "h": 0.8,
+          "rotation": 0
+        },
+        {
+          "type": "island",
+          "x": 0,
+          "y": -0.5,
+          "z": 0.9,
+          "w": 1.5,
+          "d": 0.8,
+          "h": 0.9,
+          "rotation": 0
+        },
+        {
+          "type": "stool",
+          "x": -0.4,
+          "y": -1.2,
+          "z": 0.6,
+          "w": 0.4,
+          "d": 0.4,
+          "h": 0.8,
+          "rotation": 0
+        },
+        {
+          "type": "stool",
+          "x": 0.4,
+          "y": -1.2,
+          "z": 0.6,
+          "w": 0.4,
+          "d": 0.4,
+          "h": 0.8,
+          "rotation": 0
+        }
+      ],
+      "camera": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.6
+      },
+      "flooring": "oak_hardwood",
+      "wall_finish": "paint_navy",
+      "ceiling": "ceiling_exposed",
+      "kitchen_style": "luxury_high_gloss",
+      "furniture_style": "industrial",
+      "lighting_style": "pendant_cluster",
+      "view_option": "garden_view",
+      "id": "00_kitchen"
+    }
+  }
+}

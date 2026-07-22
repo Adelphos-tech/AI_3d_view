@@ -1,0 +1,22 @@
+{
+  "room_type": "kitchen",
+  "name": "Kitchen",
+  "width": 3.0,
+  "depth": 2.5,
+  "height": 3.0,
+  "wall_thickness": 0.15,
+  "flooring": null,
+  "wall_finish": null,
+  "ceiling": null,
+  "kitchen_style": null,
+  "furniture_style": null,
+  "lighting_style": null,
+  "view_option": null,
+  "custom_prompt": "",
+  "custom_negative": "",
+  "furniture": [],
+  "walls": [],
+  "doors": [],
+  "windows": [],
+  "room_dir": "00_kitchen"
+}
